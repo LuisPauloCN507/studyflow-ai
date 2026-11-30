@@ -9,3 +9,4 @@
 - **Integração Full-Stack:** Front-end conectado à API Node.js/SQLite para persistência real de tarefas.
 - **Objetivos Full-Stack:** Tabela SQLite, rotas CRUD na API e contagem real de objetivos ativos no Dashboard.
 - **Planos IA Full-Stack:** Persistência de roteiros no SQLite e integração direta com a lista de tarefas.
+- **Sessões de Foco & Dashboard:** Cronômetro interativo, persistência de minutos no SQLite, cálculo de ofensiva e gráfico semanal real.
