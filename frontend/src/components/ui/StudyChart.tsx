@@ -9,25 +9,20 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
+import { DiaEstudo } from "@/store/useStudyStore";
 
-const data = [
-  { dia: "Seg", horas: 2.5 },
-  { dia: "Ter", horas: 3.0 },
-  { dia: "Qua", horas: 1.5 },
-  { dia: "Qui", horas: 4.0 },
-  { dia: "Sex", horas: 3.5 },
-  { dia: "Sáb", horas: 5.0 },
-  { dia: "Dom", horas: 4.5 },
-];
+interface StudyChartProps {
+  data: DiaEstudo[];
+}
 
-export function StudyChart() {
+export function StudyChart({ data }: StudyChartProps) {
   return (
     <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
       <div className="mb-4">
         <h3 className="text-lg font-bold text-gray-900">Horas de Estudo na Semana</h3>
-        <p className="text-sm text-gray-500">Acompanhe a sua consistência diária.</p>
+        <p className="text-sm text-gray-500">Dados reais sincronizados com suas sessões de foco.</p>
       </div>
-      <div className="h-[300px] w-full">
+      <div className="h-[260px] w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data}>
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f3f4f6" />

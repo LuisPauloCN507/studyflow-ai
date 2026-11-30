@@ -24,10 +24,18 @@ export interface PlanoEstudo {
   etapas: PlanoEtapa[];
 }
 
+export interface DiaEstudo {
+  dia: string;
+  horas: number;
+}
+
 interface StudyState {
   tarefas: Tarefa[];
   objetivos: Objetivo[];
   planos: PlanoEstudo[];
+  minutosHoje: number;
+  ofensivaDias: number;
+  horasSemana: DiaEstudo[];
   carregando: boolean;
   gerandoPlano: boolean;
   carregarTarefas: () => Promise<void>;
@@ -41,14 +49,27 @@ interface StudyState {
   carregarPlanos: () => Promise<void>;
   gerarPlano: (assunto: string) => Promise<void>;
   removerPlano: (id: number) => Promise<void>;
+  carregarSessoes: () => Promise<void>;
+  registrarSessao: (minutos: number) => Promise<void>;
 }
 
 const API_URL = "http://localhost:3333";
 
-export const useStudyStore = create<StudyState>((set) => ({
+export const useStudyStore = create<StudyState>((set, get) => ({
   tarefas: [],
   objetivos: [],
   planos: [],
+  minutosHoje: 0,
+  ofensivaDias: 0,
+  horasSemana: [
+    { dia: "Seg", horas: 0 },
+    { dia: "Ter", horas: 0 },
+    { dia: "Qua", horas: 0 },
+    { dia: "Qui", horas: 0 },
+    { dia: "Sex", horas: 0 },
+    { dia: "Sáb", horas: 0 },
+    { dia: "Dom", horas: 0 },
+  ],
   carregando: false,
   gerandoPlano: false,
 
@@ -195,6 +216,33 @@ export const useStudyStore = create<StudyState>((set) => ({
       }));
     } catch (erro) {
       console.error("Erro ao remover plano:", erro);
+    }
+  },
+
+  carregarSessoes: async () => {
+    try {
+      const res = await fetch(`${API_URL}/sessoes`);
+      const dados = await res.json();
+      set({
+        minutosHoje: dados.minutosHoje,
+        ofensivaDias: dados.ofensivaDias,
+        horasSemana: dados.semana,
+      });
+    } catch (erro) {
+      console.error("Erro ao carregar sessoes:", erro);
+    }
+  },
+
+  registrarSessao: async (minutos) => {
+    try {
+      await fetch(`${API_URL}/sessoes`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ minutos }),
+      });
+      await get().carregarSessoes();
+    } catch (erro) {
+      console.error("Erro ao registrar sessao:", erro);
     }
   },
 }));
