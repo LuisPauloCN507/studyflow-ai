@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Sparkles, LogIn, UserPlus, Loader2 } from "lucide-react";
+import { Sparkles, LogIn, UserPlus, Loader2, AlertTriangle } from "lucide-react";
 import { useStudyStore } from "@/store/useStudyStore";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -40,85 +41,111 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-gray-100 p-8 space-y-6">
-        <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600">
+    <div className="min-h-screen app-mesh-bg text-[var(--text-primary)] flex items-center justify-center p-4 relative overflow-hidden transition-colors duration-300">
+      <div className="absolute top-5 right-5 z-20">
+        <ThemeToggle />
+      </div>
+
+      <div
+        style={{ boxShadow: "var(--shadow-card)" }}
+        className="relative overflow-hidden w-full max-w-md bg-[var(--bg-surface)] rounded-2xl border border-[var(--border-color)] p-8 space-y-6 animate-scale-in z-10 transition-colors duration-300"
+      >
+        <div className="brand-gradient-bg absolute top-0 inset-x-0 h-1.5" />
+
+        <div className="text-center space-y-2 pt-1">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl brand-gradient-bg text-white shadow-lg shadow-[#5965B3]/25 animate-float">
             <Sparkles className="w-6 h-6" />
           </div>
-          <h1 className="text-2xl font-bold text-gray-900">StudyFlow AI</h1>
-          <p className="text-sm text-gray-500">
-            {modoCadastro ? "Crie sua conta para salvar seu progresso" : "Entre para acessar seu painel de estudos"}
+          <h1 className="text-2xl font-extrabold text-[var(--text-primary)]">StudyFlow AI</h1>
+          <p className="text-sm text-[var(--text-secondary)]">
+            {modoCadastro
+              ? "Crie sua conta para organizar seus estudos com IA"
+              : "Entre para acessar seu painel de produtividade"}
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 p-1 bg-gray-100 rounded-lg">
+        <div className="grid grid-cols-2 gap-2 p-1 bg-[var(--bg-well)] rounded-xl border border-[var(--border-color)]">
           <button
             type="button"
-            onClick={() => { setModoCadastro(false); setErro(""); }}
-            className={`py-2 text-sm font-medium rounded-md transition-colors ${!modoCadastro ? "bg-white text-gray-900 shadow-sm" : "text-gray-600"}`}
+            onClick={() => {
+              setModoCadastro(false);
+              setErro("");
+            }}
+            className={`py-2 text-sm font-bold rounded-lg transition-all duration-200 ${
+              !modoCadastro
+                ? "brand-gradient-bg text-white shadow-sm"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            }`}
           >
             Entrar
           </button>
           <button
             type="button"
-            onClick={() => { setModoCadastro(true); setErro(""); }}
-            className={`py-2 text-sm font-medium rounded-md transition-colors ${modoCadastro ? "bg-white text-gray-900 shadow-sm" : "text-gray-600"}`}
+            onClick={() => {
+              setModoCadastro(true);
+              setErro("");
+            }}
+            className={`py-2 text-sm font-bold rounded-lg transition-all duration-200 ${
+              modoCadastro
+                ? "brand-gradient-bg text-white shadow-sm"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            }`}
           >
             Criar Conta
           </button>
         </div>
 
         {erro && (
-          <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-sm">
-            {erro}
+          <div className="p-3.5 rounded-xl bg-[var(--amber-bg)] border border-[var(--amber-border)] text-[var(--amber-text)] text-sm font-medium flex items-center gap-2 animate-scale-in">
+            <AlertTriangle className="w-4 h-4 shrink-0" />
+            <span>{erro}</span>
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {modoCadastro && (
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Nome</label>
+              <label className="block text-sm font-bold text-[var(--text-secondary)] mb-1.5">Nome</label>
               <input
                 type="text"
                 required
                 value={nome}
                 onChange={(e) => setNome(e.target.value)}
                 placeholder="Seu nome"
-                className="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full bg-[var(--bg-well)] border border-[var(--border-color)] rounded-xl px-4 py-2.5 text-[var(--text-primary)] placeholder-[var(--text-secondary)]/60 focus:outline-none focus:border-[var(--brand-blue)] transition-colors"
               />
             </div>
           )}
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">E-mail</label>
+            <label className="block text-sm font-bold text-[var(--text-secondary)] mb-1.5">E-mail</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="voce@exemplo.com"
-              className="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full bg-[var(--bg-well)] border border-[var(--border-color)] rounded-xl px-4 py-2.5 text-[var(--text-primary)] placeholder-[var(--text-secondary)]/60 focus:outline-none focus:border-[var(--brand-blue)] transition-colors"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Senha</label>
+            <label className="block text-sm font-bold text-[var(--text-secondary)] mb-1.5">Senha</label>
             <input
               type="password"
               required
               minLength={6}
               value={senha}
               onChange={(e) => setSenha(e.target.value)}
-              placeholder="Minimo 6 caracteres"
-              className="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              placeholder="Mínimo 6 caracteres"
+              className="w-full bg-[var(--bg-well)] border border-[var(--border-color)] rounded-xl px-4 py-2.5 text-[var(--text-primary)] placeholder-[var(--text-secondary)]/60 focus:outline-none focus:border-[var(--brand-blue)] transition-colors"
             />
           </div>
 
           <button
             type="submit"
             disabled={enviando}
-            className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white py-2.5 rounded-lg font-medium flex items-center justify-center gap-2 transition-colors"
+            className="w-full brand-gradient-bg hover:opacity-95 disabled:opacity-45 text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.99] shadow-lg shadow-[#5965B3]/25"
           >
             {enviando ? (
               <Loader2 className="w-5 h-5 animate-spin" />

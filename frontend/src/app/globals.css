@@ -1,6 +1,183 @@
 @import "tailwindcss";
 
-body {
-  color: #111827;
-  background-color: #f9fafb;
+:root,
+[data-theme="dark"] {
+  --bg-main: #111426;
+  --bg-surface: #191E35;
+  --bg-well: #111426;
+  --brand-indigo: #252B55;
+  --brand-blue: #7C89D9;
+  --brand-lavender: #A6B2F5;
+  --brand-gradient: linear-gradient(135deg, #252B55 0%, #5965B3 55%, #7C89D9 100%);
+  --text-primary: #F7F5F0;
+  --text-secondary: #A6B2F5;
+  --btn-text: #F7F5F0;
+  --border-color: rgba(166, 178, 245, 0.16);
+  --shadow-card: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+  --mesh-bg: radial-gradient(circle at 12% 10%, rgba(124, 137, 217, 0.14), transparent 40%),
+             radial-gradient(circle at 88% 85%, rgba(166, 178, 245, 0.10), transparent 42%);
+
+  /* Destaques semanticos Dark */
+  --mint-bg: rgba(45, 212, 191, 0.15);
+  --mint-text: #2DD4BF;
+  --mint-border: rgba(45, 212, 191, 0.35);
+
+  --sky-bg: rgba(56, 189, 248, 0.15);
+  --sky-text: #38BDF8;
+  --sky-border: rgba(56, 189, 248, 0.35);
+
+  --violet-bg: rgba(166, 178, 245, 0.16);
+  --violet-text: #A6B2F5;
+  --violet-border: rgba(166, 178, 245, 0.35);
+
+  --amber-bg: rgba(251, 191, 36, 0.15);
+  --amber-text: #FBBF24;
+  --amber-border: rgba(251, 191, 36, 0.35);
+
+  color-scheme: dark;
 }
+
+[data-theme="light"] {
+  --bg-main: #EEF2FF;
+  --bg-surface: #FFFFFF;
+  --bg-well: #F4F6FF;
+  --brand-indigo: #252B55;
+  --brand-blue: #5965B3;
+  --brand-lavender: #A6B2F5;
+  --brand-gradient: linear-gradient(135deg, #252B55 0%, #5965B3 60%, #7C89D9 100%);
+  --text-primary: #1E2347;
+  --text-secondary: #525B88;
+  --btn-text: #FFFFFF;
+  --border-color: rgba(89, 101, 179, 0.18);
+  --shadow-card: 0 10px 28px -6px rgba(37, 43, 85, 0.10), 0 2px 6px -1px rgba(89, 101, 179, 0.06);
+  --mesh-bg: radial-gradient(circle at 10% 8%, rgba(166, 178, 245, 0.42), transparent 38%),
+             radial-gradient(circle at 90% 15%, rgba(56, 189, 248, 0.20), transparent 35%),
+             radial-gradient(circle at 80% 90%, rgba(167, 139, 250, 0.25), transparent 40%);
+
+  /* Destaques semanticos Light vibrantes */
+  --mint-bg: #D1FAE5;
+  --mint-text: #047857;
+  --mint-border: #6EE7B7;
+
+  --sky-bg: #E0F2FE;
+  --sky-text: #0369A1;
+  --sky-border: #7DD3FC;
+
+  --violet-bg: #EDE9FE;
+  --violet-text: #5B21B6;
+  --violet-border: #C4B5FD;
+
+  --amber-bg: #FEF3C7;
+  --amber-text: #B45309;
+  --amber-border: #FCD34D;
+
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.app-mesh-bg {
+  background-color: var(--bg-main);
+  background-image: var(--mesh-bg);
+}
+
+.brand-gradient-bg {
+  background: var(--brand-gradient);
+}
+
+/* Scrollbar adaptativa */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--brand-blue);
+  border-radius: 9999px;
+  border: 2px solid var(--bg-main);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-indigo);
+}
+
+/* Keyframes de animacao */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pulseGlowLavender {
+  0%, 100% {
+    box-shadow: 0 10px 28px -6px rgba(89, 101, 179, 0.16);
+  }
+  50% {
+    box-shadow: 0 12px 34px -4px rgba(124, 137, 217, 0.36);
+  }
+}
+
+@keyframes pulseGlowBlue {
+  0%, 100% {
+    box-shadow: 0 10px 28px -6px rgba(56, 189, 248, 0.22);
+  }
+  50% {
+    box-shadow: 0 14px 36px -4px rgba(89, 101, 179, 0.42);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float {
+  animation: floatSlow 3.2s ease-in-out infinite;
+}
+
+.animate-glow-ai {
+  animation: pulseGlowLavender 3.5s ease-in-out infinite;
+}
+
+.animate-glow-focus {
+  animation: pulseGlowBlue 2.4s ease-in-out infinite;
+}
+
+.delay-75 { animation-delay: 75ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-225 { animation-delay: 225ms; }
+.delay-300 { animation-delay: 300ms; }

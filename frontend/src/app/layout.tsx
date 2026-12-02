@@ -1,30 +1,21 @@
-import { AuthGuard } from "@/components/auth/AuthGuard";
 import type { Metadata } from "next";
 import "./globals.css";
-import { Sidebar } from "@/components/layout/Sidebar";
+import { AuthGuard } from "@/components/auth/AuthGuard";
 
 export const metadata: Metadata = {
-  title: "StudyFlow AI",
-  description: "Organizador Inteligente de Estudos",
+  title: "StudyFlow AI | Produtividade Inteligente",
+  description: "Gerencie tarefas, objetivos, sessoes de foco e planos de estudo com IA.",
 };
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
+}>) {
   return (
-    <html lang="pt-BR">
-      <body className="flex h-screen bg-gray-50 text-gray-900 antialiased">
-        <Sidebar />
-        <div className="flex-1 flex flex-col overflow-hidden">
-          <header className="h-16 bg-white border-b border-gray-200 flex items-center px-8">
-            <span className="text-sm text-gray-500 font-medium">Ambiente de Desenvolvimento</span>
-          </header>
-          <main className="flex-1 overflow-y-auto p-8">
-            <AuthGuard>{children}</AuthGuard>
-          </main>
-        </div>
+    <html lang="pt-BR" data-theme="dark" suppressHydrationWarning>
+      <body className="bg-[var(--bg-main)] text-[var(--text-primary)] antialiased transition-colors duration-300 selection:bg-[var(--brand-blue)] selection:text-[var(--btn-text)]">
+        <AuthGuard>{children}</AuthGuard>
       </body>
     </html>
   );
