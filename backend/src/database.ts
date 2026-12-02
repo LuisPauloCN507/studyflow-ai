@@ -21,6 +21,13 @@ db.exec(`
     etapas TEXT NOT NULL,
     criado_em DATETIME DEFAULT CURRENT_TIMESTAMP
   );
+
+  CREATE TABLE IF NOT EXISTS sessoes_estudo (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    minutos INTEGER NOT NULL,
+    data TEXT NOT NULL,
+    criado_em DATETIME DEFAULT CURRENT_TIMESTAMP
+  );
 `);
 
 export default db;

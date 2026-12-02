@@ -22,6 +22,7 @@ export interface PlanoEstudo {
   id: number;
   assunto: string;
   etapas: PlanoEtapa[];
+  fonte?: "gemini" | "fallback";
 }
 
 export interface DiaEstudo {
@@ -47,7 +48,7 @@ interface StudyState {
   alternarObjetivo: (id: number) => Promise<void>;
   removerObjetivo: (id: number) => Promise<void>;
   carregarPlanos: () => Promise<void>;
-  gerarPlano: (assunto: string) => Promise<void>;
+  gerarPlano: (assunto: string, nivel?: string) => Promise<void>;
   removerPlano: (id: number) => Promise<void>;
   carregarSessoes: () => Promise<void>;
   registrarSessao: (minutos: number) => Promise<void>;
@@ -187,14 +188,18 @@ export const useStudyStore = create<StudyState>((set, get) => ({
     }
   },
 
-  gerarPlano: async (assunto) => {
+  gerarPlano: async (assunto, nivel = "Iniciante") => {
     set({ gerandoPlano: true });
     try {
       const res = await fetch(`${API_URL}/planos/gerar`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ assunto }),
+        body: JSON.stringify({ assunto, nivel }),
       });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.erro || `Erro HTTP ${res.status}`);
+      }
       const novoPlano = await res.json();
       set((state) => ({
         planos: [novoPlano, ...state.planos],

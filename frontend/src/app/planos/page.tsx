@@ -4,9 +4,12 @@ import { useState, useEffect } from "react";
 import { Sparkles, Bot, Loader2, BookOpen, PlusCircle, Trash2, Check } from "lucide-react";
 import { useStudyStore } from "@/store/useStudyStore";
 
+const NIVEIS = ["Iniciante", "Intermediário", "Avançado"];
+
 export default function PlanosPage() {
   const { planos, gerandoPlano, carregarPlanos, gerarPlano, removerPlano, adicionarTarefa } = useStudyStore();
   const [assunto, setAssunto] = useState("");
+  const [nivel, setNivel] = useState("Iniciante");
   const [etapaAdicionada, setEtapaAdicionada] = useState<string | null>(null);
 
   useEffect(() => {
@@ -15,7 +18,7 @@ export default function PlanosPage() {
 
   const handleGerar = async () => {
     if (assunto.trim() === "") return;
-    await gerarPlano(assunto);
+    await gerarPlano(assunto, nivel);
     setAssunto("");
   };
 
@@ -32,16 +35,36 @@ export default function PlanosPage() {
           <Sparkles className="w-6 h-6 text-indigo-600" />
           Gerador de Planos com IA
         </h2>
-        <p className="text-gray-500 mt-1">Gere roteiros estruturados, salve no banco e envie etapas direto para suas tarefas.</p>
+        <p className="text-gray-500 mt-1">Gere roteiros personalizados por nível com IA e envie etapas direto para suas tarefas.</p>
       </div>
 
       <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 space-y-4">
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-2">Seu nível atual no assunto</label>
+          <div className="flex gap-2">
+            {NIVEIS.map((item) => (
+              <button
+                key={item}
+                type="button"
+                onClick={() => setNivel(item)}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  nivel === item
+                    ? "bg-indigo-600 text-white"
+                    : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                }`}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">O que deseja estudar?</label>
           <textarea 
             value={assunto}
             onChange={(e) => setAssunto(e.target.value)}
-            placeholder="Ex: Docker e deploy de aplicacoes Node.js na AWS..."
+            placeholder="Ex: Arquitetura de microsservicos com Golang e Docker..."
             className="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent min-h-[100px] resize-none"
           />
         </div>
@@ -54,25 +77,29 @@ export default function PlanosPage() {
           {gerandoPlano ? (
             <>
               <Loader2 className="w-5 h-5 animate-spin" />
-              Gerando roteiro no servidor...
+              A IA está montando seu roteiro...
             </>
           ) : (
             <>
               <Bot className="w-5 h-5" />
-              Gerar e Salvar Plano de Estudos
+              Gerar Plano Personalizado
             </>
           )}
         </button>
       </div>
 
-      {/* Lista de Planos Salvos no Banco */}
       <div className="space-y-6">
         {planos.map((plano) => (
           <div key={plano.id} className="bg-indigo-50/70 border border-indigo-100 rounded-xl p-6 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-indigo-900 font-semibold text-lg">
                 <BookOpen className="w-5 h-5 text-indigo-600" />
-                Roteiro: {plano.assunto}
+                <span>Roteiro: {plano.assunto}</span>
+                {plano.fonte && plano.fonte !== "fallback" && (
+                  <span className="text-xs font-medium bg-indigo-600 text-white px-2 py-0.5 rounded-full">
+                    IA Real
+                  </span>
+                )}
               </div>
               <button 
                 onClick={() => removerPlano(plano.id)}
