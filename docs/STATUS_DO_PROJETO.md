@@ -11,3 +11,4 @@
 - **Planos IA Full-Stack:** Persistência de roteiros no SQLite e integração direta com a lista de tarefas.
 - **Sessões de Foco & Dashboard:** Cronômetro interativo, persistência de minutos no SQLite, cálculo de ofensiva e gráfico semanal real.
 - **Motor de IA Real:** Geração dinâmica de roteiros personalizados por nível via API de IA com persistência no SQLite.
+- **Autenticação & Segurança (JWT):** Cadastro e login com bcrypt, middleware de proteção na API, rota `/login` e isolamento total de dados por `usuario_id` no SQLite.
