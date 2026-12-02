@@ -10,3 +10,4 @@
 - **Objetivos Full-Stack:** Tabela SQLite, rotas CRUD na API e contagem real de objetivos ativos no Dashboard.
 - **Planos IA Full-Stack:** Persistência de roteiros no SQLite e integração direta com a lista de tarefas.
 - **Sessões de Foco & Dashboard:** Cronômetro interativo, persistência de minutos no SQLite, cálculo de ofensiva e gráfico semanal real.
+- **Motor de IA Real:** Geração dinâmica de roteiros personalizados por nível via API de IA com persistência no SQLite.
