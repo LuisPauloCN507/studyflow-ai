@@ -1,3 +1,4 @@
+import { AuthGuard } from "@/components/auth/AuthGuard";
 import type { Metadata } from "next";
 import "./globals.css";
 import { Sidebar } from "@/components/layout/Sidebar";
@@ -21,7 +22,7 @@ export default function RootLayout({
             <span className="text-sm text-gray-500 font-medium">Ambiente de Desenvolvimento</span>
           </header>
           <main className="flex-1 overflow-y-auto p-8">
-            {children}
+            <AuthGuard>{children}</AuthGuard>
           </main>
         </div>
       </body>

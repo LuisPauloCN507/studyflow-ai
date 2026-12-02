@@ -1,5 +1,11 @@
 import { create } from "zustand";
 
+export interface Usuario {
+  id: number;
+  nome: string;
+  email: string;
+}
+
 export interface Tarefa {
   id: number;
   texto: string;
@@ -22,7 +28,7 @@ export interface PlanoEstudo {
   id: number;
   assunto: string;
   etapas: PlanoEtapa[];
-  fonte?: "gemini" | "fallback";
+  fonte?: "groq" | "gemini" | "fallback";
 }
 
 export interface DiaEstudo {
@@ -31,6 +37,9 @@ export interface DiaEstudo {
 }
 
 interface StudyState {
+  token: string | null;
+  usuario: Usuario | null;
+  authCarregado: boolean;
   tarefas: Tarefa[];
   objetivos: Objetivo[];
   planos: PlanoEstudo[];
@@ -39,6 +48,10 @@ interface StudyState {
   horasSemana: DiaEstudo[];
   carregando: boolean;
   gerandoPlano: boolean;
+  inicializarAuth: () => void;
+  registrar: (nome: string, email: string, senha: string) => Promise<void>;
+  login: (email: string, senha: string) => Promise<void>;
+  logout: () => void;
   carregarTarefas: () => Promise<void>;
   adicionarTarefa: (texto: string) => Promise<void>;
   alternarTarefa: (id: number) => Promise<void>;
@@ -55,8 +68,19 @@ interface StudyState {
 }
 
 const API_URL = "http://localhost:3333";
+const STORAGE_KEY = "studyflow-auth";
+
+function getHeaders(token: string | null, json = false): HeadersInit {
+  const headers: Record<string, string> = {};
+  if (json) headers["Content-Type"] = "application/json";
+  if (token) headers["Authorization"] = `Bearer ${token}`;
+  return headers;
+}
 
 export const useStudyStore = create<StudyState>((set, get) => ({
+  token: null,
+  usuario: null,
+  authCarregado: false,
   tarefas: [],
   objetivos: [],
   planos: [],
@@ -74,10 +98,68 @@ export const useStudyStore = create<StudyState>((set, get) => ({
   carregando: false,
   gerandoPlano: false,
 
+  inicializarAuth: () => {
+    try {
+      const salvo = localStorage.getItem(STORAGE_KEY);
+      if (salvo) {
+        const parsed = JSON.parse(salvo);
+        set({ token: parsed.token || null, usuario: parsed.usuario || null, authCarregado: true });
+        return;
+      }
+    } catch {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+    set({ authCarregado: true });
+  },
+
+  registrar: async (nome, email, senha) => {
+    const res = await fetch(`${API_URL}/auth/registrar`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nome, email, senha }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.erro || "Erro ao criar conta.");
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ token: data.token, usuario: data.usuario }));
+    set({ token: data.token, usuario: data.usuario });
+  },
+
+  login: async (email, senha) => {
+    const res = await fetch(`${API_URL}/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, senha }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.erro || "Erro ao entrar.");
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ token: data.token, usuario: data.usuario }));
+    set({ token: data.token, usuario: data.usuario });
+  },
+
+  logout: () => {
+    localStorage.removeItem(STORAGE_KEY);
+    set({
+      token: null,
+      usuario: null,
+      tarefas: [],
+      objetivos: [],
+      planos: [],
+      minutosHoje: 0,
+      ofensivaDias: 0,
+    });
+  },
+
   carregarTarefas: async () => {
+    const { token, logout } = get();
+    if (!token) return;
     set({ carregando: true });
     try {
-      const res = await fetch(`${API_URL}/tarefas`);
+      const res = await fetch(`${API_URL}/tarefas`, { headers: getHeaders(token) });
+      if (res.status === 401) return logout();
       const dados = await res.json();
       set({ tarefas: dados, carregando: false });
     } catch (erro) {
@@ -87,12 +169,15 @@ export const useStudyStore = create<StudyState>((set, get) => ({
   },
 
   adicionarTarefa: async (texto) => {
+    const { token, logout } = get();
+    if (!token) return;
     try {
       const res = await fetch(`${API_URL}/tarefas`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: getHeaders(token, true),
         body: JSON.stringify({ texto }),
       });
+      if (res.status === 401) return logout();
       const nova = await res.json();
       set((state) => ({ tarefas: [...state.tarefas, nova] }));
     } catch (erro) {
@@ -101,10 +186,14 @@ export const useStudyStore = create<StudyState>((set, get) => ({
   },
 
   alternarTarefa: async (id) => {
+    const { token, logout } = get();
+    if (!token) return;
     try {
       const res = await fetch(`${API_URL}/tarefas/${id}`, {
         method: "PATCH",
+        headers: getHeaders(token),
       });
+      if (res.status === 401) return logout();
       const atualizada = await res.json();
       set((state) => ({
         tarefas: state.tarefas.map((t) => (t.id === id ? atualizada : t)),
@@ -115,10 +204,14 @@ export const useStudyStore = create<StudyState>((set, get) => ({
   },
 
   removerTarefa: async (id) => {
+    const { token, logout } = get();
+    if (!token) return;
     try {
-      await fetch(`${API_URL}/tarefas/${id}`, {
+      const res = await fetch(`${API_URL}/tarefas/${id}`, {
         method: "DELETE",
+        headers: getHeaders(token),
       });
+      if (res.status === 401) return logout();
       set((state) => ({
         tarefas: state.tarefas.filter((t) => t.id !== id),
       }));
@@ -128,8 +221,11 @@ export const useStudyStore = create<StudyState>((set, get) => ({
   },
 
   carregarObjetivos: async () => {
+    const { token, logout } = get();
+    if (!token) return;
     try {
-      const res = await fetch(`${API_URL}/objetivos`);
+      const res = await fetch(`${API_URL}/objetivos`, { headers: getHeaders(token) });
+      if (res.status === 401) return logout();
       const dados = await res.json();
       set({ objetivos: dados });
     } catch (erro) {
@@ -138,12 +234,15 @@ export const useStudyStore = create<StudyState>((set, get) => ({
   },
 
   adicionarObjetivo: async (titulo) => {
+    const { token, logout } = get();
+    if (!token) return;
     try {
       const res = await fetch(`${API_URL}/objetivos`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: getHeaders(token, true),
         body: JSON.stringify({ titulo }),
       });
+      if (res.status === 401) return logout();
       const novo = await res.json();
       set((state) => ({ objetivos: [...state.objetivos, novo] }));
     } catch (erro) {
@@ -152,10 +251,14 @@ export const useStudyStore = create<StudyState>((set, get) => ({
   },
 
   alternarObjetivo: async (id) => {
+    const { token, logout } = get();
+    if (!token) return;
     try {
       const res = await fetch(`${API_URL}/objetivos/${id}`, {
         method: "PATCH",
+        headers: getHeaders(token),
       });
+      if (res.status === 401) return logout();
       const atualizado = await res.json();
       set((state) => ({
         objetivos: state.objetivos.map((o) => (o.id === id ? atualizado : o)),
@@ -166,10 +269,14 @@ export const useStudyStore = create<StudyState>((set, get) => ({
   },
 
   removerObjetivo: async (id) => {
+    const { token, logout } = get();
+    if (!token) return;
     try {
-      await fetch(`${API_URL}/objetivos/${id}`, {
+      const res = await fetch(`${API_URL}/objetivos/${id}`, {
         method: "DELETE",
+        headers: getHeaders(token),
       });
+      if (res.status === 401) return logout();
       set((state) => ({
         objetivos: state.objetivos.filter((o) => o.id !== id),
       }));
@@ -179,8 +286,11 @@ export const useStudyStore = create<StudyState>((set, get) => ({
   },
 
   carregarPlanos: async () => {
+    const { token, logout } = get();
+    if (!token) return;
     try {
-      const res = await fetch(`${API_URL}/planos`);
+      const res = await fetch(`${API_URL}/planos`, { headers: getHeaders(token) });
+      if (res.status === 401) return logout();
       const dados = await res.json();
       set({ planos: dados });
     } catch (erro) {
@@ -189,13 +299,19 @@ export const useStudyStore = create<StudyState>((set, get) => ({
   },
 
   gerarPlano: async (assunto, nivel = "Iniciante") => {
+    const { token, logout } = get();
+    if (!token) return;
     set({ gerandoPlano: true });
     try {
       const res = await fetch(`${API_URL}/planos/gerar`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: getHeaders(token, true),
         body: JSON.stringify({ assunto, nivel }),
       });
+      if (res.status === 401) {
+        set({ gerandoPlano: false });
+        return logout();
+      }
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
         throw new Error(errData.erro || `Erro HTTP ${res.status}`);
@@ -212,10 +328,14 @@ export const useStudyStore = create<StudyState>((set, get) => ({
   },
 
   removerPlano: async (id) => {
+    const { token, logout } = get();
+    if (!token) return;
     try {
-      await fetch(`${API_URL}/planos/${id}`, {
+      const res = await fetch(`${API_URL}/planos/${id}`, {
         method: "DELETE",
+        headers: getHeaders(token),
       });
+      if (res.status === 401) return logout();
       set((state) => ({
         planos: state.planos.filter((p) => p.id !== id),
       }));
@@ -225,8 +345,11 @@ export const useStudyStore = create<StudyState>((set, get) => ({
   },
 
   carregarSessoes: async () => {
+    const { token, logout } = get();
+    if (!token) return;
     try {
-      const res = await fetch(`${API_URL}/sessoes`);
+      const res = await fetch(`${API_URL}/sessoes`, { headers: getHeaders(token) });
+      if (res.status === 401) return logout();
       const dados = await res.json();
       set({
         minutosHoje: dados.minutosHoje,
@@ -239,13 +362,16 @@ export const useStudyStore = create<StudyState>((set, get) => ({
   },
 
   registrarSessao: async (minutos) => {
+    const { token, logout, carregarSessoes } = get();
+    if (!token) return;
     try {
-      await fetch(`${API_URL}/sessoes`, {
+      const res = await fetch(`${API_URL}/sessoes`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: getHeaders(token, true),
         body: JSON.stringify({ minutos }),
       });
-      await get().carregarSessoes();
+      if (res.status === 401) return logout();
+      await carregarSessoes();
     } catch (erro) {
       console.error("Erro ao registrar sessao:", erro);
     }
