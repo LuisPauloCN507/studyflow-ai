@@ -11,23 +11,23 @@ interface StatsCardProps {
 const ACCENT_MAP = {
   mint: {
     bar: "bg-emerald-500",
-    iconBox: "bg-[var(--mint-bg)] text-[var(--mint-text)] border-[var(--mint-border)]",
-    trend: "text-[var(--mint-text)]",
+    iconBox: "bg-(--mint-bg) text-(--mint-text) border-(--mint-border)",
+    trend: "text-(--mint-text)",
   },
   sky: {
     bar: "bg-sky-500",
-    iconBox: "bg-[var(--sky-bg)] text-[var(--sky-text)] border-[var(--sky-border)]",
-    trend: "text-[var(--sky-text)]",
+    iconBox: "bg-(--sky-bg) text-(--sky-text) border-(--sky-border)",
+    trend: "text-(--sky-text)",
   },
   violet: {
     bar: "bg-violet-500",
-    iconBox: "bg-[var(--violet-bg)] text-[var(--violet-text)] border-[var(--violet-border)]",
-    trend: "text-[var(--violet-text)]",
+    iconBox: "bg-(--violet-bg) text-(--violet-text) border-(--violet-border)",
+    trend: "text-(--violet-text)",
   },
   amber: {
     bar: "bg-amber-500",
-    iconBox: "bg-[var(--amber-bg)] text-[var(--amber-text)] border-[var(--amber-border)]",
-    trend: "text-[var(--amber-text)]",
+    iconBox: "bg-(--amber-bg) text-(--amber-text) border-(--amber-border)",
+    trend: "text-(--amber-text)",
   },
 };
 
@@ -43,12 +43,12 @@ export function StatsCard({
   return (
     <div
       style={{ boxShadow: "var(--shadow-card)" }}
-      className="group relative overflow-hidden bg-[var(--bg-surface)] p-6 rounded-2xl border border-[var(--border-color)] hover:border-[var(--brand-blue)] transition-all duration-300 hover:-translate-y-1"
+      className="group relative overflow-hidden bg-(--bg-surface) p-6 rounded-2xl border border-(--border-color) hover:border-(--brand-blue) transition-all duration-300 hover:-translate-y-1"
     >
       <div className={`absolute top-0 inset-x-0 h-1 ${style.bar}`} />
 
       <div className="flex items-center justify-between">
-        <span className="text-sm font-semibold text-[var(--text-secondary)]">{title}</span>
+        <span className="text-sm font-semibold text-(--text-secondary)">{title}</span>
         <div
           className={`p-2.5 rounded-xl border transition-transform duration-300 group-hover:scale-110 ${style.iconBox}`}
         >
@@ -57,7 +57,7 @@ export function StatsCard({
       </div>
 
       <div className="mt-4 flex items-baseline justify-between gap-2">
-        <h3 className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">{value}</h3>
+        <h3 className="text-3xl font-extrabold tracking-tight text-(--text-primary)">{value}</h3>
       </div>
 
       {trend && (

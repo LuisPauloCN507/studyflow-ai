@@ -26,7 +26,7 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <div className="h-9 w-28 rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)]" />
+      <div className="h-9 w-28 rounded-xl bg-(--bg-main) border border-(--border-color)" />
     );
   }
 
@@ -37,13 +37,13 @@ export function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label="Alternar tema claro e escuro"
-      className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--bg-main)] text-[var(--text-primary)] border border-[var(--border-color)] hover:border-[var(--brand-blue)] transition-all duration-300 active:scale-95"
+      className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-(--bg-main) text-(--text-primary) border border-(--border-color) hover:border-(--brand-blue) transition-all duration-300 active:scale-95"
     >
       <span className="relative flex items-center justify-center w-4 h-4">
         {isDark ? (
-          <Sun className="w-4 h-4 text-[var(--brand-lavender)] transition-transform duration-500 group-hover:rotate-90" />
+          <Sun className="w-4 h-4 text-(--brand-lavender) transition-transform duration-500 group-hover:rotate-90" />
         ) : (
-          <Moon className="w-4 h-4 text-[var(--brand-indigo)] transition-transform duration-500 group-hover:-rotate-12" />
+          <Moon className="w-4 h-4 text-(--brand-indigo) transition-transform duration-500 group-hover:-rotate-12" />
         )}
       </span>
       <span>{isDark ? "Light Mode" : "Dark Mode"}</span>

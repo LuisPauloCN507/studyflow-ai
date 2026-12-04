@@ -19,18 +19,18 @@ export function StudyChart({ data }: StudyChartProps) {
   return (
     <div
       style={{ boxShadow: "var(--shadow-card)" }}
-      className="relative overflow-hidden bg-[var(--bg-surface)] p-6 rounded-2xl border border-[var(--border-color)] hover:border-[var(--brand-blue)] transition-all duration-300 h-full flex flex-col justify-between"
+      className="relative overflow-hidden bg-(--bg-surface) p-6 rounded-2xl border border-(--border-color) hover:border-(--brand-blue) transition-all duration-300 h-full flex flex-col justify-between"
     >
       <div className="brand-gradient-bg absolute top-0 inset-x-0 h-1" />
 
       <div className="mb-4 flex items-center justify-between">
         <div>
-          <h3 className="text-lg font-bold text-[var(--text-primary)]">Horas de Estudo na Semana</h3>
-          <p className="text-sm text-[var(--text-secondary)]">
+          <h3 className="text-lg font-bold text-(--text-primary)">Horas de Estudo na Semana</h3>
+          <p className="text-sm text-(--text-secondary)">
             Evolução diária sincronizada com suas sessões de foco.
           </p>
         </div>
-        <span className="text-xs font-bold px-3 py-1 rounded-full bg-[var(--violet-bg)] text-[var(--violet-text)] border border-[var(--violet-border)]">
+        <span className="text-xs font-bold px-3 py-1 rounded-full bg-(--violet-bg) text-(--violet-text) border border-(--violet-border)">
           Tempo Real
         </span>
       </div>

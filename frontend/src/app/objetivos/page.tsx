@@ -22,14 +22,14 @@ export default function ObjetivosPage() {
     <div className="max-w-4xl mx-auto space-y-6">
       <div
         style={{ boxShadow: "var(--shadow-card)" }}
-        className="animate-fade-up flex items-center gap-3.5 bg-[var(--bg-surface)] p-6 rounded-2xl border border-[var(--border-color)]"
+        className="animate-fade-up flex items-center gap-3.5 bg-(--bg-surface) p-6 rounded-2xl border border-(--border-color)"
       >
-        <div className="p-3 rounded-2xl bg-[var(--amber-bg)] text-[var(--amber-text)] border border-[var(--amber-border)]">
+        <div className="p-3 rounded-2xl bg-(--amber-bg) text-(--amber-text) border border-(--amber-border)">
           <Target className="w-6 h-6" />
         </div>
         <div>
-          <h2 className="text-2xl font-bold text-[var(--text-primary)]">Meus Objetivos</h2>
-          <p className="text-sm text-[var(--text-secondary)]">
+          <h2 className="text-2xl font-bold text-(--text-primary)">Meus Objetivos</h2>
+          <p className="text-sm text-(--text-secondary)">
             Defina metas de longo prazo e celebre suas conquistas.
           </p>
         </div>
@@ -37,7 +37,7 @@ export default function ObjetivosPage() {
 
       <div
         style={{ boxShadow: "var(--shadow-card)" }}
-        className="bg-[var(--bg-surface)] p-4 rounded-2xl border border-[var(--border-color)] flex gap-3 animate-fade-up delay-75"
+        className="bg-(--bg-surface) p-4 rounded-2xl border border-(--border-color) flex gap-3 animate-fade-up delay-75"
       >
         <input
           type="text"
@@ -45,7 +45,7 @@ export default function ObjetivosPage() {
           onChange={(e) => setNovoObjetivo(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleAdd()}
           placeholder="Ex: Dominar arquitetura Full-Stack com Next.js e Node.js..."
-          className="flex-1 bg-[var(--bg-well)] border border-[var(--border-color)] rounded-xl px-4 py-2.5 text-[var(--text-primary)] placeholder-[var(--text-secondary)]/70 focus:outline-none focus:border-[var(--brand-blue)] transition-colors"
+          className="flex-1 bg-(--bg-well) border border-(--border-color) rounded-xl px-4 py-2.5 text-(--text-primary) placeholder-(--text-secondary)/70 focus:outline-none focus:border-(--brand-blue) transition-colors"
         />
         <button
           onClick={handleAdd}
@@ -59,7 +59,7 @@ export default function ObjetivosPage() {
       {objetivos.length === 0 ? (
         <div
           style={{ boxShadow: "var(--shadow-card)" }}
-          className="bg-[var(--bg-surface)] p-10 rounded-2xl border border-[var(--border-color)] text-center text-[var(--text-secondary)] animate-fade-up delay-150"
+          className="bg-(--bg-surface) p-10 rounded-2xl border border-(--border-color) text-center text-(--text-secondary) animate-fade-up delay-150"
         >
           Nenhum objetivo cadastrado ainda. Adicione a sua primeira meta acima!
         </div>
@@ -71,8 +71,8 @@ export default function ObjetivosPage() {
               style={{ boxShadow: "var(--shadow-card)" }}
               className={`relative overflow-hidden p-5 rounded-2xl border transition-all duration-300 flex flex-col justify-between gap-4 hover:-translate-y-1 ${
                 objetivo.concluido
-                  ? "bg-[var(--bg-surface)] border-[var(--mint-border)]"
-                  : "bg-[var(--bg-surface)] border-[var(--border-color)] hover:border-[var(--brand-blue)]"
+                  ? "bg-(--bg-surface) border-(--mint-border)"
+                  : "bg-(--bg-surface) border-(--border-color) hover:border-(--brand-blue)"
               }`}
             >
               <div className={`absolute top-0 inset-x-0 h-1 ${objetivo.concluido ? "bg-emerald-500" : "brand-gradient-bg"}`} />
@@ -81,8 +81,8 @@ export default function ObjetivosPage() {
                 <h3
                   className={`font-bold text-base leading-snug ${
                     objetivo.concluido
-                      ? "text-[var(--text-secondary)] line-through"
-                      : "text-[var(--text-primary)]"
+                      ? "text-(--text-secondary) line-through"
+                      : "text-(--text-primary)"
                   }`}
                 >
                   {objetivo.titulo}
@@ -90,28 +90,28 @@ export default function ObjetivosPage() {
                 <div
                   className={`p-2.5 rounded-xl border shrink-0 ${
                     objetivo.concluido
-                      ? "bg-[var(--mint-bg)] text-[var(--mint-text)] border-[var(--mint-border)]"
-                      : "bg-[var(--amber-bg)] text-[var(--amber-text)] border-[var(--amber-border)]"
+                      ? "bg-(--mint-bg) text-(--mint-text) border-(--mint-border)"
+                      : "bg-(--amber-bg) text-(--amber-text) border-(--amber-border)"
                   }`}
                 >
                   <Trophy className="w-5 h-5" />
                 </div>
               </div>
 
-              <div className="flex justify-between items-center pt-4 border-t border-[var(--border-color)]">
+              <div className="flex justify-between items-center pt-4 border-t border-(--border-color)">
                 <button
                   onClick={() => alternarObjetivo(objetivo.id)}
                   className={`text-xs font-bold px-3.5 py-1.5 rounded-lg border transition-all duration-200 active:scale-95 ${
                     objetivo.concluido
-                      ? "bg-[var(--mint-bg)] text-[var(--mint-text)] border-[var(--mint-border)]"
-                      : "bg-[var(--sky-bg)] text-[var(--sky-text)] border-[var(--sky-border)] hover:opacity-85"
+                      ? "bg-(--mint-bg) text-(--mint-text) border-(--mint-border)"
+                      : "bg-(--sky-bg) text-(--sky-text) border-(--sky-border) hover:opacity-85"
                   }`}
                 >
                   {objetivo.concluido ? "Concluído" : "Marcar como Concluído"}
                 </button>
                 <button
                   onClick={() => removerObjetivo(objetivo.id)}
-                  className="text-[var(--text-secondary)] hover:text-[var(--amber-text)] transition-colors p-2 rounded-lg hover:bg-[var(--amber-bg)]"
+                  className="text-(--text-secondary) hover:text-(--amber-text) transition-colors p-2 rounded-lg hover:bg-(--amber-bg)"
                   title="Excluir objetivo"
                 >
                   <Trash2 className="w-4 h-4" />

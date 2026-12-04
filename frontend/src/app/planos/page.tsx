@@ -32,14 +32,14 @@ export default function PlanosPage() {
     <div className="max-w-4xl mx-auto space-y-6">
       <div
         style={{ boxShadow: "var(--shadow-card)" }}
-        className="animate-fade-up flex items-center gap-3.5 bg-[var(--bg-surface)] p-6 rounded-2xl border border-[var(--border-color)]"
+        className="animate-fade-up flex items-center gap-3.5 bg-(--bg-surface) p-6 rounded-2xl border border-(--border-color)"
       >
-        <div className="p-3 rounded-2xl bg-[var(--violet-bg)] text-[var(--violet-text)] border border-[var(--violet-border)] animate-float">
+        <div className="p-3 rounded-2xl bg-(--violet-bg) text-(--violet-text) border border-(--violet-border) animate-float">
           <Sparkles className="w-6 h-6" />
         </div>
         <div>
-          <h2 className="text-2xl font-bold text-[var(--text-primary)]">Gerador de Planos com IA</h2>
-          <p className="text-sm text-[var(--text-secondary)]">
+          <h2 className="text-2xl font-bold text-(--text-primary)">Gerador de Planos com IA</h2>
+          <p className="text-sm text-(--text-secondary)">
             Crie roteiros personalizados por nível e envie etapas direto para sua lista de tarefas.
           </p>
         </div>
@@ -47,12 +47,12 @@ export default function PlanosPage() {
 
       <div
         style={{ boxShadow: "var(--shadow-card)" }}
-        className="relative overflow-hidden bg-[var(--bg-surface)] p-6 rounded-2xl border border-[var(--violet-border)] animate-glow-ai space-y-5 animate-fade-up delay-75"
+        className="relative overflow-hidden bg-(--bg-surface) p-6 rounded-2xl border border-(--violet-border) animate-glow-ai space-y-5 animate-fade-up delay-75"
       >
         <div className="brand-gradient-bg absolute top-0 inset-x-0 h-1" />
 
         <div>
-          <label className="block text-sm font-bold text-[var(--text-secondary)] mb-2.5">
+          <label className="block text-sm font-bold text-(--text-secondary) mb-2.5">
             Seu nível atual no assunto
           </label>
           <div className="flex flex-wrap gap-2">
@@ -64,7 +64,7 @@ export default function PlanosPage() {
                 className={`px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 active:scale-95 ${
                   nivel === item
                     ? "brand-gradient-bg text-white shadow-md shadow-[#5965B3]/25"
-                    : "bg-[var(--bg-well)] text-[var(--text-secondary)] border border-[var(--border-color)] hover:text-[var(--text-primary)] hover:border-[var(--brand-blue)]"
+                    : "bg-(--bg-well) text-(--text-secondary) border border-(--border-color) hover:text-(--text-primary) hover:border-(--brand-blue)"
                 }`}
               >
                 {item}
@@ -74,14 +74,14 @@ export default function PlanosPage() {
         </div>
 
         <div>
-          <label className="block text-sm font-bold text-[var(--text-secondary)] mb-2">
+          <label className="block text-sm font-bold text-(--text-secondary) mb-2">
             O que deseja estudar?
           </label>
           <textarea
             value={assunto}
             onChange={(e) => setAssunto(e.target.value)}
             placeholder="Ex: Arquitetura de microsservicos com Golang e Docker..."
-            className="w-full bg-[var(--bg-well)] border border-[var(--border-color)] rounded-xl px-4 py-3 text-[var(--text-primary)] placeholder-[var(--text-secondary)]/70 focus:outline-none focus:border-[var(--brand-blue)] min-h-[110px] resize-none transition-colors"
+            className="w-full bg-(--bg-well) border border-(--border-color) rounded-xl px-4 py-3 text-(--text-primary) placeholder-(--text-secondary)/70 focus:outline-none focus:border-(--brand-blue) min-h-[110px] resize-none transition-colors"
           />
         </div>
 
@@ -109,25 +109,25 @@ export default function PlanosPage() {
           <div
             key={plano.id}
             style={{ boxShadow: "var(--shadow-card)" }}
-            className="relative overflow-hidden bg-[var(--bg-surface)] border border-[var(--violet-border)] rounded-2xl p-6 space-y-5"
+            className="relative overflow-hidden bg-(--bg-surface) border border-(--violet-border) rounded-2xl p-6 space-y-5"
           >
             <div className="brand-gradient-bg absolute top-0 inset-x-0 h-1" />
 
             <div className="flex items-center justify-between gap-4 pt-1">
-              <div className="flex flex-wrap items-center gap-2.5 text-[var(--text-primary)] font-bold text-lg">
-                <span className="p-2 rounded-xl bg-[var(--violet-bg)] text-[var(--violet-text)]">
+              <div className="flex flex-wrap items-center gap-2.5 text-(--text-primary) font-bold text-lg">
+                <span className="p-2 rounded-xl bg-(--violet-bg) text-(--violet-text)">
                   <BookOpen className="w-5 h-5" />
                 </span>
                 <span>Roteiro: {plano.assunto}</span>
                 {plano.fonte && plano.fonte !== "fallback" && (
-                  <span className="text-xs font-bold bg-[var(--violet-bg)] text-[var(--violet-text)] border border-[var(--violet-border)] px-2.5 py-0.5 rounded-full">
+                  <span className="text-xs font-bold bg-(--violet-bg) text-(--violet-text) border border-(--violet-border) px-2.5 py-0.5 rounded-full">
                     IA Real
                   </span>
                 )}
               </div>
               <button
                 onClick={() => removerPlano(plano.id)}
-                className="text-[var(--text-secondary)] hover:text-[var(--amber-text)] transition-colors p-2 rounded-lg hover:bg-[var(--amber-bg)]"
+                className="text-(--text-secondary) hover:text-(--amber-text) transition-colors p-2 rounded-lg hover:bg-(--amber-bg)"
                 title="Excluir plano"
               >
                 <Trash2 className="w-5 h-5" />
@@ -141,21 +141,21 @@ export default function PlanosPage() {
                 return (
                   <div
                     key={idx}
-                    className="bg-[var(--bg-well)] p-4 rounded-xl border border-[var(--border-color)] hover:border-[var(--brand-blue)] transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    className="bg-(--bg-well) p-4 rounded-xl border border-(--border-color) hover:border-(--brand-blue) transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
                     <div className="space-y-1">
-                      <span className="inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[var(--sky-bg)] text-[var(--sky-text)]">
+                      <span className="inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-(--sky-bg) text-(--sky-text)">
                         {etapa.semana}
                       </span>
-                      <h4 className="font-bold text-[var(--text-primary)]">{etapa.titulo}</h4>
-                      <p className="text-[var(--text-secondary)] text-sm leading-relaxed">{etapa.descricao}</p>
+                      <h4 className="font-bold text-(--text-primary)">{etapa.titulo}</h4>
+                      <p className="text-(--text-secondary) text-sm leading-relaxed">{etapa.descricao}</p>
                     </div>
                     <button
                       onClick={() => handleEnviarParaTarefas(chave, `[${plano.assunto}] ${etapa.titulo}`)}
                       className={`shrink-0 text-xs font-bold px-3.5 py-2.5 rounded-xl border flex items-center gap-1.5 transition-all duration-200 active:scale-95 ${
                         foiAdicionada
-                          ? "bg-[var(--mint-bg)] border-[var(--mint-border)] text-[var(--mint-text)]"
-                          : "bg-[var(--bg-surface)] border-[var(--border-color)] text-[var(--brand-blue)] hover:border-[var(--brand-blue)]"
+                          ? "bg-(--mint-bg) border-(--mint-border) text-(--mint-text)"
+                          : "bg-(--bg-surface) border-(--border-color) text-(--brand-blue) hover:border-(--brand-blue)"
                       }`}
                     >
                       {foiAdicionada ? (

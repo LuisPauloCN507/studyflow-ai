@@ -14,7 +14,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" data-theme="dark" suppressHydrationWarning>
-      <body className="bg-[var(--bg-main)] text-[var(--text-primary)] antialiased transition-colors duration-300 selection:bg-[var(--brand-blue)] selection:text-[var(--btn-text)]">
+      <body className="bg-(--bg-main) text-(--text-primary) antialiased transition-colors duration-300 selection:bg-(--brand-blue) selection:text-(--btn-text)">
         <AuthGuard>{children}</AuthGuard>
       </body>
     </html>
